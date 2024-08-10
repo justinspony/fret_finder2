@@ -4,8 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="98ed8733-f371-4e1a-89e1-c768ac09d69f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="98ed8733-f371-4e1a-89e1-c768ac09d69f" name="Changes" comment="update 08/09">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -87,6 +86,19 @@
       <option name="presentableId" value="Default" />
       <updated>1722613192411</updated>
     </task>
+    <task id="LOCAL-00001" summary="update 08/09">
+      <option name="closed" value="true" />
+      <created>1723223568060</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1723223568060</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="update 08/09" />
+    <option name="LAST_COMMIT_MESSAGE" value="update 08/09" />
   </component>
 </project>
