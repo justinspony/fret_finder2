@@ -77,7 +77,6 @@ def find_roots(strng, frt):
         for frtCounter in range(frtCounter, 0, -1):
             if isRoot(strng, frtCounter, root_note):
                 rootLocations[strng].append(frtCounter)
-
        
         while frtCounter <= numOfFrets:
             # print(f'fret is {frtCounter}')
