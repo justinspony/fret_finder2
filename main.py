@@ -6,20 +6,6 @@ import re
 
 notes = ["A", "B", "C", "D", "E", "F", "G"]
 
-def selectTuning(tuning):
-    intervaldict = {}
-
-    #tuning = list(tuning[::-1])
-    #tuning.pop()
-
-    for i in range(len(tuning) - 1, 0, -1):
-        curr_note = notes.index(tuning[i])
-        next_note = notes.index(tuning[i - 1])
-
-        if next_note < curr_note:
-            print(notes[next_note:curr_note])
-        else:
-            print(notes[next_note:] + notes[:curr_note])
 
 def sharp_flat():
     tmp_note = "_#|b_"
@@ -60,18 +46,19 @@ def find_roots(strng, frt):
     print(f'Starting root is: {root_note}: {fb[strng][0]} string, fret: {frt}')
 
     # get interval different of each note on the 0th fret. use that to reference string jumps
-    for i, j in enumerate(fb):
-        print(i, j[0])
+    # for i, j in enumerate(fb):
+    #    print(i, j[0])
 
 
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
     tuning = "EADGBE"
+    # tuning = "DADGAD"
     # selectTuning(tuning)
     fb = selectTuning2(tuning)
 
-    root_strng = 1
-    root_frt = 8
+    root_strng = 2
+    root_frt = 12
 
     find_roots(root_strng, root_frt)
 
