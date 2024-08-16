@@ -6,7 +6,6 @@ import re
 
 notes = ["A", "B", "C", "D", "E", "F", "G"]
 
-
 def sharp_flat():
     tmp_note = "_#|b_"
     return tmp_note
@@ -39,15 +38,40 @@ def selectTuning2(tuning):
 
     return fretboard
 
+def isRoot(strng, frt, rootnte):
+
+    if fb[strng][frt] == rootnte:
+        return True
+    else:
+        return False
+
 
 def find_roots(strng, frt):
 
+    rootLocations = {}
     root_note = fb[strng][frt]
-    print(f'Starting root is: {root_note}: {fb[strng][0]} string, fret: {frt}')
+    rootLocations[strng] = []
+    rootLocations[strng].append(frt)
+    numOfFrets = len(fb[strng]) - 1
+    print(f'Starting root is: {root_note}. Located on string: {fb[strng][0]}, fret: {frt}\n'
+          f'Let\'s find the closest roots.')
 
-    # get interval different of each note on the 0th fret. use that to reference string jumps
-    # for i, j in enumerate(fb):
-    #    print(i, j[0])
+    while strng >= 0:
+        frtCounter = frt
+        rootLocations[strng] = []
+        # print(f'string is {strng}')
+        while frtCounter <= numOfFrets:
+            # print(f'fret is {frtCounter}')
+            # rootLocations[strng].append(frtCounter) if isRoot(strng, frtCounter, root_note) else frtCounter = frtCounter + 1
+
+            if isRoot(strng, frtCounter, root_note):
+                rootLocations[strng].append(frtCounter)
+                frtCounter += 1
+            else:
+                frtCounter += 1
+        strng -= 1
+
+    return rootLocations
 
 
 # Press the green button in the gutter to run the script.
@@ -60,8 +84,11 @@ if __name__ == '__main__':
     root_strng = 2
     root_frt = 12
 
-    find_roots(root_strng, root_frt)
-
     for z in range(len(fb)):
         print(fb[z])
 
+    print(f'\n')
+
+    rootLocs = find_roots(root_strng, root_frt)
+
+    print(rootLocs)
