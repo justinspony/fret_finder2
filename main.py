@@ -45,7 +45,6 @@ def isRoot(strng, frt, rootnte):
     else:
         return False
 
-
 def find_roots(strng, frt):
 
     rootLocations = {}
@@ -56,10 +55,30 @@ def find_roots(strng, frt):
     print(f'Starting root is: {root_note}. Located on string: {fb[strng][0]}, fret: {frt}\n'
           f'Let\'s find the closest roots.')
 
-    while strng >= 0:
-        frtCounter = frt
-        rootLocations[strng] = []
+    frtCounter = frt
+    rootLocations[strng] = []
         # print(f'string is {strng}')
+
+        # [rootLocations[strng].append(frtCounter) if isRoot(strng, frtCounter, root_note) for frtCounter in range(numOfFrets)]
+
+    for i in range(strng, -1, -1):
+        for j in range(frtCounter, numOfFrets):
+            if isRoot(i, j, root_note):
+                rootLocations[i] = []
+                rootLocations[i].append(j)
+
+    for i in range(strng, 6):
+        for j in range(frtCounter, -1, -1):
+            if isRoot(i, j, root_note):
+                rootLocations[i] = []
+                rootLocations[i].append(j)
+
+        """
+        for frtCounter in range(frtCounter, 0, -1):
+            if isRoot(strng, frtCounter, root_note):
+                rootLocations[strng].append(frtCounter)
+
+       
         while frtCounter <= numOfFrets:
             # print(f'fret is {frtCounter}')
             # rootLocations[strng].append(frtCounter) if isRoot(strng, frtCounter, root_note) else frtCounter = frtCounter + 1
@@ -69,7 +88,8 @@ def find_roots(strng, frt):
                 frtCounter += 1
             else:
                 frtCounter += 1
-        strng -= 1
+        """
+
 
     return rootLocations
 
