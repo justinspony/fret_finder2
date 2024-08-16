@@ -21,6 +21,10 @@ def selectTuning(tuning):
         else:
             print(notes[next_note:] + notes[:curr_note])
 
+def sharp_flat():
+    tmp_note = "_#|b_"
+    return tmp_note
+
 def selectTuning2(tuning):
     fb = {}
 
@@ -34,19 +38,30 @@ def selectTuning2(tuning):
             fb[i].append(notes[k])
 
             if not re.search("E|B", notes[k]):
-                fb[i].append("   ")
+                # tmp_note = sharp_flat()
+                tmp_note = " "
+                fb[i].append(tmp_note)  # add a function to specify the appropriate labelings of the sharps/flats
                 fret += 1
 
             fret += 1
             k += 1
 
-            if k == len(notes):
+            if k == len(notes):  # when at end of notes list, reset to zero (essentially looping thru the note list A-G)
                 k = 0
 
     fretboard = [[fret for fret in fb[string]] for string in tuning[::-1]]
-    # get interval different of each note on the 0th fret. use that to reference string jumps
 
     return fretboard
+
+
+def find_roots(strng, frt):
+
+    root_note = fb[strng][frt]
+    print(f'Starting root is: {root_note}: {fb[strng][0]} string, fret: {frt}')
+
+    # get interval different of each note on the 0th fret. use that to reference string jumps
+    for i, j in enumerate(fb):
+        print(i, j[0])
 
 
 # Press the green button in the gutter to run the script.
@@ -55,5 +70,11 @@ if __name__ == '__main__':
     # selectTuning(tuning)
     fb = selectTuning2(tuning)
 
+    root_strng = 1
+    root_frt = 8
+
+    find_roots(root_strng, root_frt)
+
     for z in range(len(fb)):
         print(fb[z])
+
