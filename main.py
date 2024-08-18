@@ -5,11 +5,10 @@
 import re
 
 notes = ["A", "B", "C", "D", "E", "F", "G"]
-
+string_intervals = {}
 def sharp_flat():
     tmp_note = "_#|b_"
     return tmp_note
-
 
 def selectTuning2(tuning):
     fb = {}
@@ -51,19 +50,13 @@ def get_next_starting_fret(strng, frt, nextnote, ascend):
         return frt
     elif ascend == True:
         for i in range(frt, 0, -1):  # start at fret, count backwards to 0
-            if fb[strng][i] == nextnote: # if notes match
+            if fb[strng][i] == nextnote or i == 0: # if notes match
                 frt = i  # assign i to frt, so we can start counting from frt
                 break
     elif ascend == False:
         print()
 
-        # until next note is found
-            #count backwards
-
-    # every time you count up you equally subtract on the next string
-    # no, you should automatically know the starting spot then count up
-    # just to make it simple, start on same fret on next string, count up/back until next note is found. keep going
-
+    print(f'returning fret {frt}')
     return frt
 
 
@@ -84,6 +77,7 @@ def find_roots(strng, frt):
         rootLocations[i] = []
         ascend = True
         nextnote = notes_asc.pop(0)
+        print(nextnote)
         frtCounter = get_next_starting_fret(i, frt, nextnote, ascend)
 
         for j in range(frtCounter, numOfFrets):
@@ -112,7 +106,7 @@ if __name__ == '__main__':
     fb = selectTuning2(tuning)
 
     root_strng = 3
-    root_frt = 10
+    root_frt = 3
 
     for z in range(len(fb)):
         print(fb[z])
