@@ -47,10 +47,12 @@ def isRoot(strng, frt, rootnte):
 def get_next_starting_fret(strng, frt, nextnote, ascend):
 
     if fb[strng][frt] == nextnote:
+        print(f'{nextnote} was found on fret {frt}, string {strng}' )
         return frt
     elif ascend == True:
-        for i in range(frt, 0, -1):  # start at fret, count backwards to 0
-            if fb[strng][i] == nextnote or i == 0: # if notes match
+        for i in range(frt, -1, -1):  # start at fret, count backwards to 0
+            # print(f'i is {i}')
+            if fb[strng][i] == nextnote or i == 0: # if notes match or if you hit fret 0
                 frt = i  # assign i to frt, so we can start counting from frt
                 break
     elif ascend == False:
@@ -64,7 +66,7 @@ def find_roots(strng, frt):
 
     rootLocations = {}
     root_note = fb[strng][frt]
-    numOfFrets = len(fb[strng]) - 1
+    numOfFrets = len(fb[strng])
     frtCounter = frt
     # ascend = True
 
@@ -77,7 +79,7 @@ def find_roots(strng, frt):
         rootLocations[i] = []
         ascend = True
         nextnote = notes_asc.pop(0)
-        print(nextnote)
+        print(f'next note is {nextnote}')
         frtCounter = get_next_starting_fret(i, frt, nextnote, ascend)
 
         for j in range(frtCounter, numOfFrets):
@@ -106,7 +108,7 @@ if __name__ == '__main__':
     fb = selectTuning2(tuning)
 
     root_strng = 3
-    root_frt = 3
+    root_frt = 9
 
     for z in range(len(fb)):
         print(fb[z])
