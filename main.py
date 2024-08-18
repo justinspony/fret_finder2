@@ -10,6 +10,7 @@ def sharp_flat():
     tmp_note = "_#|b_"
     return tmp_note
 
+
 def selectTuning2(tuning):
     fb = {}
 
@@ -39,11 +40,32 @@ def selectTuning2(tuning):
     return fretboard
 
 def isRoot(strng, frt, rootnte):
-
     if fb[strng][frt] == rootnte:
         return True
     else:
         return False
+
+def get_next_starting_fret(strng, frt, nextnote, ascend):
+
+    if fb[strng][frt] == nextnote:
+        return frt
+    elif ascend == True:
+        for i in range(frt, 0, -1):  # start at fret, count backwards to 0
+            if fb[strng][i] == nextnote: # if notes match
+                frt = i  # assign i to frt, so we can start counting from frt
+                break
+    elif ascend == False:
+        print()
+
+        # until next note is found
+            #count backwards
+
+    # every time you count up you equally subtract on the next string
+    # no, you should automatically know the starting spot then count up
+    # just to make it simple, start on same fret on next string, count up/back until next note is found. keep going
+
+    return frt
+
 
 def find_roots(strng, frt):
 
@@ -51,18 +73,26 @@ def find_roots(strng, frt):
     root_note = fb[strng][frt]
     numOfFrets = len(fb[strng]) - 1
     frtCounter = frt
+    # ascend = True
 
     print(f'Starting root is: {root_note}. Located on string: {fb[strng][0]}, fret: {frt}\n'
           f'Let\'s find the closest roots.')
 
+    notes_asc = notes[notes.index(root_note):] + notes[:notes.index(root_note) + 1]
+    print(notes_asc)
     for i in range(strng, -1, -1):
         rootLocations[i] = []
+        ascend = True
+        nextnote = notes_asc.pop(0)
+        frtCounter = get_next_starting_fret(i, frt, nextnote, ascend)
+
         for j in range(frtCounter, numOfFrets):
             if isRoot(i, j, root_note):
                 rootLocations[i].append(j)
                 if j != root_frt:
                     break
 
+    nextnote = notes.index(root_note)
     for i in range(strng + 1, 6):
         rootLocations[i] = []
         for j in range(frtCounter, -1, -1):
@@ -70,23 +100,6 @@ def find_roots(strng, frt):
                 rootLocations[i].append(j)
                 if j != root_frt:
                     break
-        """
-        
-        for frtCounter in range(frtCounter, 0, -1):
-            if isRoot(strng, frtCounter, root_note):
-                rootLocations[strng].append(frtCounter)
-       
-        while frtCounter <= numOfFrets:
-            # print(f'fret is {frtCounter}')
-            # rootLocations[strng].append(frtCounter) if isRoot(strng, frtCounter, root_note) else frtCounter = frtCounter + 1
-
-            if isRoot(strng, frtCounter, root_note):
-                rootLocations[strng].append(frtCounter)
-                frtCounter += 1
-            else:
-                frtCounter += 1
-        """
-
 
     return rootLocations
 
@@ -98,8 +111,8 @@ if __name__ == '__main__':
     # selectTuning(tuning)
     fb = selectTuning2(tuning)
 
-    root_strng = 2
-    root_frt = 12
+    root_strng = 3
+    root_frt = 10
 
     for z in range(len(fb)):
         print(fb[z])
