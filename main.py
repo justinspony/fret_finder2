@@ -45,20 +45,24 @@ def isRoot(strng, frt, rootnte):
         return False
 
 def get_next_starting_fret(strng, frt, nextnote, ascend):
+    numOfFrets = len(fb[strng])
 
     if fb[strng][frt] == nextnote:
-        print(f'{nextnote} was found on fret {frt}, string {strng}' )
+        #print(f'{nextnote} was found on fret {frt}, string {strng}' )
         return frt
     elif ascend == True:
         for i in range(frt, -1, -1):  # start at fret, count backwards to 0
             # print(f'i is {i}')
-            if fb[strng][i] == nextnote or i == 0: # if notes match or if you hit fret 0
+            if fb[strng][i] == nextnote or i == 0:  # if notes match or hit fret 0
                 frt = i  # assign i to frt, so we can start counting from frt
                 break
     elif ascend == False:
-        print()
+        for i in range(frt, numOfFrets, 1):
+            if fb[strng][i] == nextnote or i == numOfFrets:
+                frt = i
+                break
 
-    print(f'returning fret {frt}')
+    #print(f'returning fret {frt}')
     return frt
 
 
@@ -70,17 +74,19 @@ def find_roots(strng, frt):
     frtCounter = frt
     # ascend = True
 
-    print(f'Starting root is: {root_note}. Located on string: {fb[strng][0]}, fret: {frt}\n'
+    print(f'Starting root is: {root_note}.\n'
+          f'String: {fb[strng][0]}, fret: {frt}\n'
           f'Let\'s find the closest roots.')
 
     notes_asc = notes[notes.index(root_note):] + notes[:notes.index(root_note) + 1]
-    print(notes_asc)
+    # print(notes_asc)
     for i in range(strng, -1, -1):
         rootLocations[i] = []
         ascend = True
         nextnote = notes_asc.pop(0)
-        print(f'next note is {nextnote}')
-        frtCounter = get_next_starting_fret(i, frt, nextnote, ascend)
+       # print(f'length of notes is {len(notes_asc)}')
+        #print(f'next note is {nextnote}')
+        frtCounter = get_next_starting_fret(i, frtCounter, nextnote, ascend) # find fret to start counting from
 
         for j in range(frtCounter, numOfFrets):
             if isRoot(i, j, root_note):
@@ -88,9 +94,18 @@ def find_roots(strng, frt):
                 if j != root_frt:
                     break
 
-    nextnote = notes.index(root_note)
+    frtCounter = frt
+    notes_rev = notes[::-1]
+    notes_desc = notes_rev[notes_rev.index(root_note):] + notes_rev[:notes_rev.index(root_note) + 1]
+    # print(notes_desc)
     for i in range(strng + 1, 6):
-        rootLocations[i] = []
+        if i not in rootLocations.keys():
+            rootLocations[i] = [] # this will be problematic since it's already there. it might be overwritten
+
+        ascend = False
+        nextnote = notes_desc.pop(0)
+        frtCounter = get_next_starting_fret(i, frtCounter, nextnote, ascend)  # find fret to start counting from
+
         for j in range(frtCounter, -1, -1):
             if isRoot(i, j, root_note):
                 rootLocations[i].append(j)
@@ -107,13 +122,11 @@ if __name__ == '__main__':
     # selectTuning(tuning)
     fb = selectTuning2(tuning)
 
-    root_strng = 3
-    root_frt = 9
+    root_strng = 2
+    root_frt = 10
 
     for z in range(len(fb)):
         print(fb[z])
-
-    print(f'\n')
 
     rootLocs = find_roots(root_strng, root_frt)
 
