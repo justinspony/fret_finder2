@@ -13,14 +13,14 @@ def sharp_flat():
 def selectTuning2(tuning):
     fb = {}
 
-    for i in set(tuning):
+    for i in set(tuning): # gets individual note (removes duplicates)
 
         fb[i] = []
-        k = notes.index(i)  # index number
+        k = notes.index(i)  # index location of default notes list
 
-        fret = 0
+        fret = 0 # start at fret zero
         while fret < 22:
-            fb[i].append(notes[k])
+            fb[i].append(notes[k]) # append note to string
 
             if not re.search("E|B", notes[k]):
                 # tmp_note = sharp_flat()
@@ -34,7 +34,7 @@ def selectTuning2(tuning):
             if k == len(notes):  # when at end of notes list, reset to zero (essentially looping thru the note list A-G)
                 k = 0
 
-    fretboard = [[fret for fret in fb[string]] for string in tuning[::-1]]
+    fretboard = [[fret for fret in fb[string]] for string in tuning[::-1]]  # tuning[::-1] is the tuning list backwards
 
     return fretboard
 
@@ -62,7 +62,6 @@ def get_next_starting_fret(strng, frt, nextnote, ascend):
                 frt = i
                 break
 
-    #print(f'returning fret {frt}')
     return frt
 
 
@@ -79,13 +78,10 @@ def find_roots(strng, frt):
           f'Let\'s find the closest roots.')
 
     notes_asc = notes[notes.index(root_note):] + notes[:notes.index(root_note) + 1]
-    # print(notes_asc)
-    for i in range(strng, -1, -1):
+    for i in range(strng, -1, -1): # count strings backwards (towards high-e)
         rootLocations[i] = []
         ascend = True
-        nextnote = notes_asc.pop(0)
-       # print(f'length of notes is {len(notes_asc)}')
-        #print(f'next note is {nextnote}')
+        nextnote = notes_asc.pop(0) # remove first element
         frtCounter = get_next_starting_fret(i, frtCounter, nextnote, ascend) # find fret to start counting from
 
         for j in range(frtCounter, numOfFrets):
@@ -98,7 +94,7 @@ def find_roots(strng, frt):
     notes_rev = notes[::-1]
     notes_desc = notes_rev[notes_rev.index(root_note):] + notes_rev[:notes_rev.index(root_note) + 1]
     # print(notes_desc)
-    for i in range(strng + 1, 6):
+    for i in range(strng + 1, 6): # count string forwards (towards low-e)
         if i not in rootLocations.keys():
             rootLocations[i] = [] # this will be problematic since it's already there. it might be overwritten
 
