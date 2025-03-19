@@ -94,7 +94,7 @@ def find_roots(strng, frt):
     notes_rev = notes[::-1]
     notes_desc = notes_rev[notes_rev.index(root_note):] + notes_rev[:notes_rev.index(root_note) + 1]
     # print(notes_desc)
-    for i in range(strng + 1, 6): # count string forwards (towards low-e)
+    for i in range(strng, 6): # count string forwards (towards low-e) | for future changes, enable the 6 to be a custom low string number (i.e 7 or 8)
         if i not in rootLocations.keys():
             rootLocations[i] = [] # this will be problematic since it's already there. it might be overwritten
 
@@ -104,12 +104,12 @@ def find_roots(strng, frt):
 
         for j in range(frtCounter, -1, -1):
             if isRoot(i, j, root_note):
-                rootLocations[i].append(j)
+                if j not in rootLocations[i]:
+                    rootLocations[i].append(j)
                 if j != root_frt:
                     break
 
     return rootLocations
-
 
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
@@ -118,8 +118,8 @@ if __name__ == '__main__':
     # selectTuning(tuning)
     fb = selectTuning2(tuning)
 
-    root_strng = 2
-    root_frt = 10
+    root_strng = 5
+    root_frt = 1
 
     for z in range(len(fb)):
         print(fb[z])
